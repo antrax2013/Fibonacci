@@ -5,14 +5,14 @@ namespace Fibonacci;
 //https://youtu.be/Hh3bfcbUdzo?si=9bAHnegLpwoMUCPW&t=473
 public class Matrix2x2 : IMultiplyOperators<Matrix2x2, Matrix2x2, Matrix2x2>, IEquatable<Matrix2x2>, IEqualityOperators<Matrix2x2, Matrix2x2, Boolean>
 {
-    private readonly UStringNumber[] content = new UStringNumber[4];
+    private readonly BigInteger[] content = new BigInteger[4];
 
-    public UStringNumber First => content[0];
-    public UStringNumber Second => content[1];
-    public UStringNumber Third => content[2];
-    public UStringNumber Fourth => content[3];
+    public BigInteger First => content[0];
+    public BigInteger Second => content[1];
+    public BigInteger Third => content[2];
+    public BigInteger Fourth => content[3];
 
-    public Matrix2x2(UStringNumber v1, UStringNumber v2, UStringNumber v3, UStringNumber v4)
+    public Matrix2x2(BigInteger v1, BigInteger v2, BigInteger v3, BigInteger v4)
     {
         content[0] = v1;
         content[1] = v2;
@@ -27,15 +27,15 @@ public class Matrix2x2 : IMultiplyOperators<Matrix2x2, Matrix2x2, Matrix2x2>, IE
 
     public static Matrix2x2 operator *(Matrix2x2 left, Matrix2x2 right)
     {
-        UStringNumber v1 = left.First * right.First + left.Second * right.Third;
-        UStringNumber v2 = left.First * right.Second + left.Second * right.Fourth;
-        UStringNumber v3 = left.Third * right.First + left.Fourth * right.Third;
-        UStringNumber v4 = left.Third * right.Second + left.Fourth * right.Fourth;
+        BigInteger v1 = left.First * right.First + left.Second * right.Third;
+        BigInteger v2 = left.First * right.Second + left.Second * right.Fourth;
+        BigInteger v3 = left.Third * right.First + left.Fourth * right.Third;
+        BigInteger v4 = left.Third * right.Second + left.Fourth * right.Fourth;
 
         return new(v1, v2, v3, v4);
     }
 
-    public static readonly Matrix2x2 IDENTITY = new(new("1"), new("0"), new("0"), new("1"));
+    public static readonly Matrix2x2 IDENTITY = new(1, 0, 0, 1);
 
     public static bool operator ==(Matrix2x2? left, Matrix2x2? right)
     {

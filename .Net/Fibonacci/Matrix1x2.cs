@@ -5,12 +5,12 @@ namespace Fibonacci;
 
 public class Matrix1x2 : IMultiplyOperators<Matrix1x2, Matrix2x2, Matrix1x2>, IEquatable<Matrix1x2>, IEqualityOperators<Matrix1x2, Matrix1x2, Boolean>
 {
-    private readonly UStringNumber[] content = new UStringNumber[2];
+    private readonly BigInteger[] content = new BigInteger[2];
 
-    public UStringNumber First => content[0];
-    public UStringNumber Second => content[1];
+    public BigInteger First => content[0];
+    public BigInteger Second => content[1];
 
-    public Matrix1x2(UStringNumber v1, UStringNumber v2)
+    public Matrix1x2(BigInteger v1, BigInteger v2)
     {
         content[0] = v1;
         content[1] = v2;
@@ -23,8 +23,8 @@ public class Matrix1x2 : IMultiplyOperators<Matrix1x2, Matrix2x2, Matrix1x2>, IE
 
     public static Matrix1x2 operator *(Matrix1x2 left, Matrix2x2 right)
     {
-        UStringNumber v1 = left.First * right.First + left.Second * right.Third;
-        UStringNumber v2 = left.First * right.Second + left.Second * right.Fourth;
+        BigInteger v1 = left.First * right.First + left.Second * right.Third;
+        BigInteger v2 = left.First * right.Second + left.Second * right.Fourth;
 
         return new(v1, v2);
     }

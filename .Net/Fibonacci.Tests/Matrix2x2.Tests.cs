@@ -5,24 +5,24 @@ public class Matrix2x2Tests
     public static IEnumerable<object[]> MatrixMultiplicationCases =>
     [
         [
-            new Matrix2x2(new("2"), new("3"), new("1"), new("2")),
+            new Matrix2x2(2, 3, 1, 2),
             Matrix2x2.IDENTITY,
-            new Matrix2x2(new("2"), new("3"), new("1"), new("2")),
+            new Matrix2x2(2, 3, 1, 2),
         ],
         [
-            new Matrix2x2(new("2"), new("3"), new("1"), new("2")),
-            new Matrix2x2(new("0"), new("0"), new("0"), new("0")),
-            new Matrix2x2(new("0"), new("0"), new("0"), new("0"))
+            new Matrix2x2(2, 3, 1, 2),
+            new Matrix2x2(0, 0, 0, 0),
+            new Matrix2x2(0, 0, 0, 0)
         ],
         [
-            new Matrix2x2(new("2"), new("3"), new("1"), new("2")),
-            new Matrix2x2(new("4"), new("5"), new("6"), new("7")),
-            new Matrix2x2(new("26"), new("31"), new("16"), new("19"))
+            new Matrix2x2(2, 3, 1, 2),
+            new Matrix2x2(4, 5, 6, 7),
+            new Matrix2x2(26, 31, 16, 19)
         ],
         [
-            new Matrix2x2(new("2"), new("3"), new("0"), new("0")),
-            new Matrix2x2(new("0"), new("1"), new("1"), new("1")),
-            new Matrix2x2(new("3"), new("5"), new("0"), new("0"))
+            new Matrix2x2(2, 3, 0, 0),
+            new Matrix2x2(0, 1, 1, 1),
+            new Matrix2x2(3, 5, 0, 0)
         ]
     ];
 
@@ -37,19 +37,19 @@ public class Matrix2x2Tests
     public static IEnumerable<object[]> MatrixNExponentCases =>
     [
         [
-            new Matrix2x2(new ("2"), new ("3"), new ("1"), new ("2")),
+            new Matrix2x2(2, 3, 1, 2),
             0,
             Matrix2x2.IDENTITY,
         ],
         [
-            new Matrix2x2(new ("2"), new ("3"), new ("1"), new ("2")),
+            new Matrix2x2(2, 3, 1, 2),
             1,
-            new Matrix2x2(new ("2"), new ("3"), new ("1"), new ("2"))
+            new Matrix2x2(2, 3, 1, 2)
         ],
         [
-            new Matrix2x2(new ("2"), new ("3"), new ("1"), new ("2")),
+            new Matrix2x2(2, 3, 1, 2),
             2,
-            new Matrix2x2(new ("7"), new ("12"), new ("4"), new ("7"))
+            new Matrix2x2(7, 12, 4, 7)
         ],
     ];
 

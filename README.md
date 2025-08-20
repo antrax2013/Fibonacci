@@ -18,7 +18,7 @@ Rang 11 = 34 + 55 => 89
 
 cf : https://en.wikipedia.org/wiki/Fibonacci_sequence
 
-## Les problèmes rencontrés
+## Les problèmes rencontrés V1
 
 ### Limitation de la taille des entiers
 
@@ -35,17 +35,23 @@ Python est un langage qui permet de gérer sans difficulté de très grand nombr
 
 En Python, on obtient, avec une simple boucle, le 1 000 000ème terme en moins d'une dizaine de seconde. Cela vient essentiellement du fait que Python est capable de gérer nativement des nombres beaucoup plus grands que C#. Si on passe par la méthode d'exponentiation matricielle binaire on obtient le résultat en un peu moins d'une seconde.
 
-#### Comparaison des temps de réponse
+### V2 : passage au BigInteger
+
+En recherchant une méthode pour résoudre mon problème d'entier trop petit pour stocker tous les chiffres des termes de la suite, j'avais opté pour créer ma propre classe les UStringNumbers. Un collègue m'a suggéré d'utiliser à la place des BigIntegers.
+En remplaçant les UStringNumbers par des BigInteger, on arrive à des temps de réponse proche de Python
+
+## Comparaison des temps de réponse des différentes solutions
 
 Comparaison pour obtenir le 50 000ème terme sur ma machine
 
 - Méthode par boucle :
 
-  - C# : 16s
+  - C# via UStringNumbers : 16s
   - Python : 0.03s
 
 - Méthode Matricielle
-  - C# : 113s
+  - C# via UStringNumber : 113s
+  - C# via BigInteger : 0.023s
   - Python : 0.004s
 
 ## Webographie
